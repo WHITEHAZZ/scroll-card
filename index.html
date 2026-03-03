@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You, Always 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@100;300;400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --ink: #1a0a14;
+  --rose: #e8577a;
+  --blush: #f9d4df;
+  --gold: #f0b97d;
+  --pearl: #fef6f0;
+  --mauve: #8b3a5c;
+  --deep: #2d0c1f;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--deep);
+  font-family: 'Josefin Sans', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+  color: var(--pearl);
+}
+
+/* ─── CURSOR ──────────────────────────────── */
+#cursor {
+  position: fixed;
+  width: 12px; height: 12px;
+  background: var(--rose);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  transform: translate(-50%,-50%);
+  transition: width .2s, height .2s, background .2s;
+  box-shadow: 0 0 20px var(--rose);
+}
+#cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 1.5px solid rgba(232,87,122,0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: left .12s ease, top .12s ease, width .3s, height .3s, opacity .3s;
+}
+body:hover #cursor-ring { opacity: 1; }
+
+/* ─── CANVAS ──────────────────────────────── */
+#starCanvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ─── SECTIONS ────────────────────────────── */
+section {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px;
+}
+
+/* ─── SCENE 1: HERO ───────────────────────── */
+#scene1 {
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero-eyebrow {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 100;
+  letter-spacing: 0.5em;
+  font-size: 0.7rem;
+  color: var(--gold);
+  text-transform: uppercase;
+  opacity: 0;
+  animation: riseIn 1.2s ease 0.3s forwards;
+  margin-bottom: 20px;
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.5rem, 12vw, 9rem);
+  font-weight: 300;
+  line-height: 0.95;
+  color: var(--pearl);
+  opacity: 0;
+  animation: riseIn 1.4s ease 0.5s forwards;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--rose);
+  display: block;
+  text-shadow: 0 0 60px rgba(232,87,122,0.4);
+}
+
+.hero-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  font-style: italic;
+  color: rgba(254,246,240,0.55);
+  margin-top: 28px;
+  opacity: 0;
+  animation: riseIn 1.4s ease 0.9s forwards;
+  max-width: 380px;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  animation: riseIn 1s ease 2s forwards;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  color: rgba(254,246,240,0.3);
+}
+.scroll-line {
+  width: 1px; height: 50px;
+  background: linear-gradient(to bottom, var(--rose), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.2); }
+}
+
+/* Rotating ring decoration */
+.hero-ring {
+  position: absolute;
+  width: 500px; height: 500px;
+  border: 1px solid rgba(232,87,122,0.08);
+  border-radius: 50%;
+  animation: spinSlow 30s linear infinite;
+  pointer-events: none;
+}
+.hero-ring::after {
+  content: '';
+  position: absolute;
+  top: -3px; left: 50%;
+  transform: translateX(-50%);
+  width: 6px; height: 6px;
+  background: var(--rose);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--rose);
+}
+.hero-ring-2 {
+  width: 700px; height: 700px;
+  border-color: rgba(240,185,125,0.05);
+  animation: spinSlow 50s linear infinite reverse;
+}
+@keyframes spinSlow {
+  to { transform: rotate(360deg); }
+}
+
+/* ─── SCENE 2: HEART BLOOM ────────────────── */
+#scene2 { background: transparent; }
+
+.section-label {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 100;
+  letter-spacing: 0.5em;
+  font-size: 0.65rem;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 40px;
+  opacity: 0.7;
+}
+
+#heartCanvas {
+  width: min(420px, 90vw);
+  height: min(420px, 90vw);
+  filter: drop-shadow(0 0 40px rgba(232,87,122,0.3));
+}
+
+/* ─── SCENE 3: MESSAGES ───────────────────── */
+#scene3 { gap: 48px; }
+
+.msg-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(232,87,122,0.15);
+  border-radius: 24px;
+  padding: 48px 52px;
+  max-width: 580px;
+  width: 100%;
+  text-align: center;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.03) inset,
+              0 30px 80px rgba(0,0,0,0.4);
+  position: relative;
+  overflow: hidden;
+}
+.msg-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--rose), var(--gold), var(--rose), transparent);
+  opacity: 0.6;
+}
+.msg-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(232,87,122,0.06) 0%, transparent 70%);
+}
+
+.msg-number {
+  font-size: 0.6rem;
+  letter-spacing: 0.4em;
+  color: rgba(240,185,125,0.5);
+  margin-bottom: 20px;
+  font-weight: 300;
+}
+
+.msg-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.3rem, 3vw, 1.75rem);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--pearl);
+  min-height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.5s, transform 0.5s;
+  position: relative;
+  z-index: 1;
+}
+.msg-text.out { opacity: 0; transform: translateY(16px); }
+
+.msg-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 28px 0;
+  position: relative;
+  z-index: 1;
+}
+.msg-divider span { font-size: 1rem; animation: heartbeat 2s ease infinite; }
+@keyframes heartbeat {
+  0%,100% { transform: scale(1); }
+  14% { transform: scale(1.3); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.2); }
+}
+.msg-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(232,87,122,0.3), transparent);
+}
+
+.btn-next {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: 1px solid rgba(232,87,122,0.4);
+  color: var(--rose);
+  padding: 13px 32px;
+  border-radius: 50px;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  cursor: none;
+  transition: all 0.3s;
+  overflow: hidden;
+}
+.btn-next::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--rose);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+  z-index: -1;
+}
+.btn-next:hover { color: white; border-color: var(--rose); }
+.btn-next:hover::before { transform: scaleX(1); }
+
+/* Progress dots */
+.dots {
+  display: flex;
+  gap: 8px;
+  margin-top: 20px;
+  position: relative;
+  z-index: 1;
+}
+.dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: rgba(232,87,122,0.25);
+  transition: all 0.3s;
+}
+.dot.active {
+  background: var(--rose);
+  width: 20px;
+  border-radius: 3px;
+  box-shadow: 0 0 8px var(--rose);
+}
+
+/* ─── SCENE 4: STARFIELD / POEM ────────────── */
+#scene4 {
+  text-align: center;
+  gap: 32px;
+}
+
+.poem-wrap {
+  max-width: 500px;
+}
+.poem-line {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+  font-style: italic;
+  font-weight: 300;
+  color: var(--pearl);
+  line-height: 2;
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.poem-line.visible { opacity: 1; transform: translateX(0); }
+.poem-line:nth-child(even) { color: rgba(232,87,122,0.85); transform: translateX(20px); }
+.poem-line:nth-child(even).visible { transform: translateX(0); }
+
+/* ─── SCENE 5: FINAL ───────────────────────── */
+#scene5 { text-align: center; gap: 28px; }
+
+.final-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 8vw, 6rem);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--pearl);
+}
+.final-title strong {
+  font-weight: 600;
+  color: var(--rose);
+  display: block;
+  font-style: italic;
+  text-shadow: 0 0 80px rgba(232,87,122,0.5);
+}
+
+.final-sub {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 100;
+  letter-spacing: 0.4em;
+  font-size: 0.7rem;
+  color: rgba(240,185,125,0.7);
+  text-transform: uppercase;
+}
+
+/* big heart pulse at bottom */
+.big-heart {
+  font-size: 5rem;
+  animation: bigHeartbeat 1.5s ease-in-out infinite;
+  filter: drop-shadow(0 0 30px rgba(232,87,122,0.6));
+}
+@keyframes bigHeartbeat {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+/* ─── SPARKLE ─────────────────────────────── */
+.spark {
+  position: fixed;
+  font-size: 1rem;
+  pointer-events: none;
+  z-index: 9998;
+  animation: sparkFly 0.9s ease-out forwards;
+}
+@keyframes sparkFly {
+  0%   { opacity: 1; transform: translate(0,0) scale(1) rotate(0deg); }
+  100% { opacity: 0; transform: translate(var(--sx), var(--sy)) scale(0) rotate(360deg); }
+}
+
+/* ─── GLOBAL ANIMS ────────────────────────── */
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── SCROLLBAR ───────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--deep); }
+::-webkit-scrollbar-thumb { background: var(--rose); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<canvas id="starCanvas"></canvas>
+
+<!-- ── SCENE 1: HERO ── -->
+<section id="scene1">
+  <div class="hero-ring"></div>
+  <div class="hero-ring hero-ring-2"></div>
+  <p class="hero-eyebrow">✦ a love letter ✦</p>
+  <h1 class="hero-title">
+    You are<br>
+    <em>my world</em>
+  </h1>
+  <p class="hero-sub">Every heartbeat, every breath, every moment — for you.</p>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>scroll</span>
+  </div>
+</section>
+
+<!-- ── SCENE 2: HEART BLOOM ── -->
+<section id="scene2">
+  <p class="section-label">✦ drawn from the heart ✦</p>
+  <canvas id="heartCanvas" width="420" height="420"></canvas>
+</section>
+
+<!-- ── SCENE 3: MESSAGES ── -->
+<section id="scene3">
+  <p class="section-label">✦ things i want you to know ✦</p>
+  <div class="msg-card">
+    <p class="msg-number" id="msgNum">01 / 10</p>
+    <p class="msg-text" id="msgText">You make the ordinary feel like a miracle.</p>
+    <div class="msg-divider">
+      <div class="msg-line"></div>
+      <span>💕</span>
+      <div class="msg-line"></div>
+    </div>
+    <button class="btn-next" onclick="nextMsg()">Next message →</button>
+    <div class="dots" id="dots"></div>
+  </div>
+</section>
+
+<!-- ── SCENE 4: POEM ── -->
+<section id="scene4">
+  <p class="section-label">✦ a poem for you ✦</p>
+  <div class="poem-wrap" id="poem">
+    <p class="poem-line">In all the stars above the night,</p>
+    <p class="poem-line">none shine as warm as your sweet light.</p>
+    <p class="poem-line">In all the songs the world has sung,</p>
+    <p class="poem-line">yours is the one that keeps me young.</p>
+    <p class="poem-line">In every life I'll ever live,</p>
+    <p class="poem-line">you're the one I'd always choose to give</p>
+    <p class="poem-line">my heart, my time, my quiet days —</p>
+    <p class="poem-line">forever, in a thousand ways.</p>
+  </div>
+</section>
+
+<!-- ── SCENE 5: FINAL ── -->
+<section id="scene5">
+  <p class="section-label">✦ always & forever ✦</p>
+  <div class="big-heart">💖</div>
+  <h2 class="final-title">
+    I love<br>
+    <strong>you.</strong>
+  </h2>
+  <p class="final-sub">Today · Tomorrow · Always</p>
+</section>
+
+<script>
+/* ── CURSOR ─────────────────────── */
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cur.style.left=mx+'px'; cur.style.top=my+'px'; });
+(function animRing(){ rx+=(mx-rx)*0.15; ry+=(my-ry)*0.15; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(animRing); })();
+
+/* ── SPARKLE ON CLICK ───────────── */
+const sparks = ['💕','✨','🌸','💖','⭐','🌟','💗','🌺'];
+document.addEventListener('click', e => {
+  for(let i=0;i<10;i++){
+    const s=document.createElement('div');
+    s.className='spark';
+    s.textContent=sparks[Math.floor(Math.random()*sparks.length)];
+    s.style.left=e.clientX+'px'; s.style.top=e.clientY+'px';
+    const angle=(i/10)*Math.PI*2, d=50+Math.random()*80;
+    s.style.setProperty('--sx',Math.cos(angle)*d+'px');
+    s.style.setProperty('--sy',Math.sin(angle)*d+'px');
+    s.style.animationDelay=Math.random()*0.15+'s';
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),1000);
+  }
+});
+
+/* ── STAR CANVAS ────────────────── */
+const sc = document.getElementById('starCanvas');
+const sx = sc.getContext('2d');
+function resizeStar(){ sc.width=innerWidth; sc.height=innerHeight; }
+resizeStar(); window.addEventListener('resize',resizeStar);
+
+const stars = Array.from({length:200},()=>({
+  x:Math.random()*innerWidth, y:Math.random()*innerHeight,
+  r:Math.random()*1.2+0.3, s:Math.random()*0.015+0.005,
+  a:Math.random()*Math.PI*2, twinkle:Math.random()
+}));
+
+// Floating particles
+const parts = Array.from({length:30},()=>({
+  x:Math.random()*innerWidth, y:Math.random()*innerHeight,
+  vx:(Math.random()-0.5)*0.3, vy:-Math.random()*0.4-0.1,
+  r:Math.random()*2+1, a:Math.random(),
+  emoji: ['🌸','💕','✨'][Math.floor(Math.random()*3)]
+}));
+
+let t=0;
+function drawStars(){
+  sx.clearRect(0,0,sc.width,sc.height);
+  t+=0.01;
+  // Draw stars
+  stars.forEach(s=>{
+    s.twinkle=Math.sin(t*s.s*60+s.a)*0.4+0.6;
+    sx.beginPath();
+    sx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    sx.fillStyle=`rgba(254,246,240,${s.twinkle*0.8})`;
+    sx.fill();
+  });
+  requestAnimationFrame(drawStars);
+}
+drawStars();
+
+/* ── HEART CANVAS ───────────────── */
+const hc = document.getElementById('heartCanvas');
+const hx = hc.getContext('2d');
+const W = hc.width, H = hc.height;
+
+// Particle system for heart
+const hparts = [];
+const N_HEART = 1800;
+
+function heartX(t){ return 16*Math.pow(Math.sin(t),3); }
+function heartY(t){ return -(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t)); }
+
+// Populate particles along heart curve
+for(let i=0;i<N_HEART;i++){
+  const tt = (i/N_HEART)*Math.PI*2;
+  const scale = (W/2)*0.42;
+  const bx = W/2 + heartX(tt)*scale + (Math.random()-0.5)*14;
+  const by = H/2 + heartY(tt)*scale + (Math.random()-0.5)*14;
+  hparts.push({
+    x: W/2, y: H/2,       // start center
+    tx: bx, ty: by,       // target
+    cx: bx, cy: by,
+    progress: Math.random()*0.3,
+    speed: 0.004+Math.random()*0.008,
+    size: Math.random()*2+0.8,
+    hue: 330+Math.random()*40,
+    sat: 70+Math.random()*30,
+    lit: 55+Math.random()*25,
+    pulse: Math.random()*Math.PI*2
+  });
+}
+
+let ht=0;
+function drawHeart(){
+  hx.clearRect(0,0,W,H);
+  ht+=0.02;
+  hparts.forEach(p=>{
+    if(p.progress<1) p.progress=Math.min(1,p.progress+p.speed);
+    const e = easeOutElastic(p.progress);
+    p.cx = W/2 + (p.tx - W/2)*e;
+    p.cy = H/2 + (p.ty - H/2)*e;
+    const pulse = Math.sin(ht+p.pulse)*0.3+1;
+    const alpha = p.progress>0.1 ? 0.7+Math.sin(ht*2+p.pulse)*0.2 : 0;
+    hx.beginPath();
+    hx.arc(p.cx,p.cy,p.size*pulse,0,Math.PI*2);
+    hx.fillStyle=`hsla(${p.hue},${p.sat}%,${p.lit}%,${alpha})`;
+    hx.fill();
+  });
+  requestAnimationFrame(drawHeart);
+}
+drawHeart();
+
+function easeOutElastic(x){
+  const c4=(2*Math.PI)/3;
+  return x===0?0:x===1?1:Math.pow(2,-8*x)*Math.sin((x*8-0.75)*c4)+1;
+}
+
+/* ── MESSAGES ───────────────────── */
+const msgs = [
+  "You make the ordinary feel like a miracle.",
+  "I look at you and wonder how I got this lucky.",
+  "Every version of my life gets better because of you.",
+  "You are the calm in my chaos and the joy in my quiet.",
+  "I could spend a thousand lifetimes and still choose you.",
+  "Your laugh is my favorite sound in the whole world.",
+  "With you, home is a feeling, not a place.",
+  "You see me — truly see me — and that means everything.",
+  "I fall in love with you again, every single day.",
+  "You are, and will always be, my greatest adventure. 🌍"
+];
+
+let mIdx = 0;
+const msgEl = document.getElementById('msgText');
+const numEl = document.getElementById('msgNum');
+const dotsEl = document.getElementById('dots');
+
+// Build dots
+msgs.forEach((_,i)=>{ const d=document.createElement('div'); d.className='dot'+(i===0?' active':''); dotsEl.appendChild(d); });
+
+function nextMsg(){
+  msgEl.classList.add('out');
+  setTimeout(()=>{
+    mIdx=(mIdx+1)%msgs.length;
+    msgEl.textContent=msgs[mIdx];
+    numEl.textContent=String(mIdx+1).padStart(2,'0')+' / '+msgs.length;
+    msgEl.classList.remove('out');
+    document.querySelectorAll('.dot').forEach((d,i)=>d.className='dot'+(i===mIdx?' active':''));
+  },400);
+}
+
+/* ── POEM SCROLL REVEAL ─────────── */
+const poemLines = document.querySelectorAll('.poem-line');
+const poemObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const lines=e.target.querySelectorAll('.poem-line');
+      lines.forEach((l,i)=>setTimeout(()=>l.classList.add('visible'),i*180));
+      poemObs.unobserve(e.target);
+    }
+  });
+},{threshold:0.2});
+poemObs.observe(document.getElementById('poem'));
+</script>
+</body>
+</html>
